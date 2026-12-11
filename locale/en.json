@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "XiaoAi task announcer",
+    "description": "Speaks fixed short phrases on task completion, approval waits, questions, or failed turns; switch, event choice and texts are editable in Settings."
+  }
+}

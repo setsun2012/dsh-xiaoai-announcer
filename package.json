@@ -1,0 +1,58 @@
+{
+  "name": "dsh-xiaoai-announcer",
+  "version": "1.3.0",
+  "private": false,
+  "type": "module",
+  "description": "Announce DeepSeek Harness task events on a Xiaomi XiaoAi speaker: QR sign-in in Settings, editable phrases with a Play button, quiet hours. Pure Node, no Python.",
+  "license": "MIT",
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "dsh-plugin",
+    "xiaoai",
+    "xiaomi",
+    "speaker",
+    "tts",
+    "announcement"
+  ],
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0",
+    "dsh": ">=0.2.2-rc.1 || >=0.2.3-alpha.4"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib/",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE",
+    "test/"
+  ],
+  "scripts": {
+    "test": "node --test test/decide.test.js test/xiaomi.test.js test/test-route.test.js"
+  },
+  "dependencies": {
+    "@deepseek-ai/schemastery": "^3.19.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  }
+}

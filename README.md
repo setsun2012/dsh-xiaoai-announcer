@@ -1,0 +1,64 @@
+# XiaoAi task announcer — a DeepSeek Harness plugin
+
+[中文](README.zh.md) | English
+
+Speak a short phrase on a Xiaomi XiaoAi speaker when a DeepSeek Harness task
+completes, needs approval, needs an answer, or fails. Sign in with a QR code
+inside DSH Settings — no password, no verification message, no copied cookies.
+
+Pure Node: no Python, no build step, no native modules.
+
+## What it does
+
+- **QR sign-in in Settings** — Settings → XiaoAi announcer → *Sign in with QR
+  code*. Scan it with the Mi Home or Xiaomi account app, pick the speaker from
+  the list, done. The long-polling URL and every credential stay on the host;
+  the page only ever sees the QR image and the speaker list.
+- **Announcements** — task completed, approval needed, question needs an
+  answer, task failed, and background subtasks finished. One announcement at
+  a time, a duplicate guard per session and kind, a queue cap.
+- **Editable phrases** — five texts, up to 80 characters each, with a **Play**
+  button that speaks the text currently in the input box (saved only after a
+  successful play). An empty box plays the default.
+- **Quiet hours** — a daily do-not-disturb window, plus a separate switch for
+  failure announcements.
+- **Live settings** — every change applies to the next event without reloading.
+
+## Privacy
+
+- Reads only the event type, the turn-end reason kind, the tool name of a
+  `tool/call`, and the session's subagent marker and parent link. Assistant
+  messages, prompts, arguments, paths and session content are never sent to
+  Xiaomi.
+- The only text that reaches Xiaomi is one of the five phrases (or their
+  defaults) and the text of a test started from the settings page — all
+  written by the user.
+- The Xiaomi session token is stored in one data directory outside every
+  package install: `%LOCALAPPDATA%\DSH-XiaoAi-Announcer` on Windows,
+  `~/.local/share/dsh-xiaoai-announcer` elsewhere. The location is a settings
+  field (`dataDir`) and can point anywhere.
+- The test and login routes are served by the Harness web server and accept
+  same-origin requests only; another site cannot drive the speaker through
+  the user's browser.
+
+## Rules and tests
+
+`lib/decide.js` holds every announcement rule and imports nothing from DSH;
+`lib/xiaomi.js` is the Xiaomi wire client (QR sign-in, passToken exchange,
+MiNA device list and TTS, with one automatic token refresh); `lib/login-route.js`
+and `lib/test-route.js` hold the settings page's routes. Run `npm test`
+(Node's built-in test runner, 37 checks, no dependencies beyond the schema
+package).
+
+The QR sign-in flow follows the published `longPolling/loginUrl` sequence of
+[PiotrMachowski/Xiaomi-cloud-tokens-extractor](https://github.com/PiotrMachowski/Xiaomi-cloud-tokens-extractor) (MIT).
+
+## Installation
+
+In DSH, install this package through the plugin manager or the plugin market.
+
+## Removal
+
+Remove the plugin in DSH, then delete the data directory named above if you
+want the stored session gone. Deleting the local token does not revoke it;
+use the Xiaomi account's signed-in devices page for that.
