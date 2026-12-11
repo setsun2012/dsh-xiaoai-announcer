@@ -5,6 +5,15 @@
   "type": "module",
   "description": "Announce DeepSeek Harness task events on a Xiaomi XiaoAi speaker: QR sign-in in Settings, editable phrases with a Play button, quiet hours. Pure Node, no Python.",
   "license": "MIT",
+  "author": "setsun2012",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/setsun2012/dsh-xiaoai-announcer.git"
+  },
+  "homepage": "https://github.com/setsun2012/dsh-xiaoai-announcer#readme",
+  "bugs": {
+    "url": "https://github.com/setsun2012/dsh-xiaoai-announcer/issues"
+  },
   "keywords": [
     "dsh",
     "deepseek-harness",

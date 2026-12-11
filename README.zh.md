@@ -12,6 +12,7 @@ DeepSeek Harness 的任务**完成 / 等待审批 / 等待回答 / 失败**时�
 - **播报** — 任务完成、需要审批、需要回答、任务失败、后台子任务全部结束。一次播一条，按会话和类别去重，队列有上限。
 - **可改文案** — 五句话，每句最多 80 字，各带「试听」按钮：播放的是输入框里**当前**的文字（播放成功后才保存）。输入框留空则播放默认文案。
 - **免打扰** — 每日一个静音时段，另有独立的失败播报开关。
+- **退出登录与失效提示** — 设置页有「退出登录」按钮，并在已存会话失效时明确提示。MiNA 服务令牌被小米拒绝时会自动用已存的 passToken 续期，无需人工干预。
 - **设置即时生效** — 改动对下一次事件立即生效，无需重载。
 
 ## 隐私
@@ -23,7 +24,7 @@ DeepSeek Harness 的任务**完成 / 等待审批 / 等待回答 / 失败**时�
 
 ## 规则与测试
 
-`lib/decide.js` 承载全部播报规则，不依赖 DSH；`lib/xiaomi.js` 是小米云客户端（扫码登录、passToken 换令牌、MiNA 设备列表与 TTS，含一次自动令牌刷新）；`lib/login-route.js` 和 `lib/test-route.js` 是设置页的路由。运行 `npm test`（Node 内置测试器，37 项检查）。
+`lib/decide.js` 承载全部播报规则，不依赖 DSH；`lib/xiaomi.js` 是小米云客户端（扫码登录、passToken 换令牌、MiNA 设备列表与 TTS，含一次自动令牌刷新）；`lib/login-route.js` 和 `lib/test-route.js` 是设置页的路由。运行 `npm test`（Node 内置测试器，43 项检查）。
 
 扫码登录流程采用 [PiotrMachowski/Xiaomi-cloud-tokens-extractor](https://github.com/PiotrMachowski/Xiaomi-cloud-tokens-extractor)（MIT）公开的 `longPolling/loginUrl` 序列。
 

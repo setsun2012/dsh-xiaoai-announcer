@@ -22,6 +22,10 @@ Pure Node: no Python, no build step, no native modules.
   successful play). An empty box plays the default.
 - **Quiet hours** — a daily do-not-disturb window, plus a separate switch for
   failure announcements.
+- **Sign out, and know when to sign in again** — the settings page has a sign-out
+  button, and says so when the saved session has stopped working. The MiNA
+  service token is renewed automatically from the stored passToken whenever
+  Xiaomi refuses it, so a refresh needs no action.
 - **Live settings** — every change applies to the next event without reloading.
 
 ## Privacy
@@ -47,7 +51,7 @@ Pure Node: no Python, no build step, no native modules.
 `lib/xiaomi.js` is the Xiaomi wire client (QR sign-in, passToken exchange,
 MiNA device list and TTS, with one automatic token refresh); `lib/login-route.js`
 and `lib/test-route.js` hold the settings page's routes. Run `npm test`
-(Node's built-in test runner, 37 checks, no dependencies beyond the schema
+(Node's built-in test runner, 43 checks, no dependencies beyond the schema
 package).
 
 The QR sign-in flow follows the published `longPolling/loginUrl` sequence of
