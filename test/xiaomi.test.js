@@ -1,5 +1,6 @@
 // Offline tests for the Xiaomi wire client. The global fetch is replaced by an
 // in-memory router; no request leaves the process.
+import { createHash } from 'node:crypto'
 import assert from 'node:assert/strict'
 import test from 'node:test'
 
@@ -126,6 +127,41 @@ test('minaTokenFromPassToken signs the STS call and returns miservice token shap
   }
 })
 
+test('a nonce too large for float64 is signed with its exact digits', async () => {
+  // JSON.parse rounds this to ...258000; the signature must use the exact
+  // digits or the sts endpoint answers 401.
+  const exact = '4773525452638258123'
+  const { calls, restore } = mockFetch([
+    {
+      match: /pass\/serviceLogin\?sid=micoapi/,
+      handle: () => jsonResponse(
+        `&&&START&&&{"code":0,"userId":1001,"passToken":"PT","nonce":${exact},"ssecurity":"S","location":"https://api2.mina.mi.com/sts?nonce=x"}`,
+      ),
+    },
+    {
+      match: /api2\.mina\.mi\.com\/sts/,
+      handle: (url) => {
+        // The sign is over the EXACT digits; a float64-rounded nonce would
+        // produce a different clientSign. Recompute it here to compare.
+        const sent = decodeURIComponent(url.split('clientSign=')[1])
+        const expected = createHash('sha1').update(`nonce=${exact}&S`).digest('base64')
+        assert.equal(sent, expected)
+        return jsonResponse('', {
+          status: 200,
+          headers: { 'set-cookie': ['serviceToken=svc; Path=/'] },
+        })
+      },
+    },
+  ])
+  try {
+    const token = await minaTokenFromPassToken('1001', 'PT', 'DEV')
+    assert.equal(token.micoapi[1], 'svc')
+    assert.equal(calls.length, 2)
+  } finally {
+    restore()
+  }
+})
+
 test('a refused passToken fails with the server code', async () => {
   const { restore } = mockFetch([
     {
@@ -239,7 +275,24 @@ test('a refusal without a stored passToken is not refreshed', async () => {
   try {
     const result = await speak(bare, 'd1', '你好')
     assert.equal(result.ok, false)
+    assert.equal(result.auth, true, 'an auth refusal without a passToken means relogin')
     assert.equal(calls.length, 1)
+  } finally {
+    restore()
+  }
+})
+
+test('a non-auth refusal is not marked as needing relogin', async () => {
+  const { restore } = mockFetch([
+    {
+      match: /remote\/ubus/,
+      handle: () => jsonResponse({ code: -1, message: 'device offline' }, { plain: true }),
+    },
+  ])
+  try {
+    const result = await speak(token, 'd1', '你好')
+    assert.equal(result.ok, false)
+    assert.equal(result.auth, false)
   } finally {
     restore()
   }

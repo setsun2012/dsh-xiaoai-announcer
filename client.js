@@ -63,6 +63,10 @@ window.__ModuleLoader__.load({
       connection: 'Speaker connection',
       connected: 'Connected: {name} ({hardware})',
       notConnected: 'Not set up yet. Sign in with the QR code and pick a speaker; announcements stay silent until then.',
+      needsRelogin: 'The stored sign-in has expired. Sign in with the QR code again to keep announcements working.',
+      signOut: 'Sign out',
+      signOutConfirm: 'Delete the stored Xiaomi session and speaker choice? The speaker stays silent until you sign in again. (This does not revoke the session on Xiaomi\'s side.)',
+      signedOut: 'Signed out.',
       scan: 'Sign in with QR code',
       scanAgain: 'Sign in again (new QR code)',
       scanWaiting: 'Scan the code with the Mi Home or Xiaomi account app on your phone…',
@@ -111,6 +115,10 @@ window.__ModuleLoader__.load({
       connection: '音箱连接',
       connected: '已连接：{name}（{hardware}）',
       notConnected: '尚未初始化。扫码登录并选择音箱后才会开始播报；在那之前保持安静。',
+      needsRelogin: '已存的登录已失效。请重新扫码，播报才能继续工作。',
+      signOut: '退出登录',
+      signOutConfirm: '删除已存的小米会话与音箱选择？退出后音箱将保持安静，直到重新登录。（本地删除不会吊销小米那边的会话。）',
+      signedOut: '已退出。',
       scan: '扫码登录',
       scanAgain: '重新扫码（生成新二维码）',
       scanWaiting: '请用手机上的米家或小米账号 App 扫码……',
@@ -420,6 +428,22 @@ window.__ModuleLoader__.load({
         }
       }
 
+      const signOut = async () => {
+        if (typeof window !== 'undefined' && !window.confirm(t('signOutConfirm'))) return
+        try {
+          const response = await fetch(`${BASE_PATH}/login/signout`, { method: 'POST' })
+          const body = await response.json().catch(() => ({}))
+          if (response.ok && body.ok === true) {
+            setNote({ kind: 'ok', text: t('signedOut') })
+            void refreshStatus()
+          } else {
+            setNote({ kind: 'error', text: t('scanFailed', { error: body.error ?? '' }) })
+          }
+        } catch (error) {
+          setNote({ kind: 'error', text: t('scanFailed', { error: String(error?.message ?? error) }) })
+        }
+      }
+
       const busy = phase === 'starting' || phase === 'saving'
       return h('div', null,
         h('div', { className: 'xa-heading' }, t('connection')),
@@ -427,6 +451,9 @@ window.__ModuleLoader__.load({
           ? h('div', { className: 'xa-desc', style: { paddingBottom: '8px' } },
             t('connected', { name: status.device?.name ?? '', hardware: status.device?.hardware ?? '' }))
           : h('div', { className: 'xa-note' }, t('notConnected'))),
+        status?.needsRelogin === true
+          ? h('div', { className: 'xa-note' }, t('needsRelogin'))
+          : null,
         phase === 'scanning'
           ? h('div', { style: { display: 'flex', alignItems: 'flex-start', gap: '16px', padding: '8px 0' } },
             h('img', { src: qrSrc, width: 200, height: 200, alt: 'QR code',
@@ -456,7 +483,11 @@ window.__ModuleLoader__.load({
         phase === 'idle' || phase === 'starting'
           ? h('div', { className: 'xa-actions' },
             h('button', { className: 'xa-button', type: 'button', disabled: busy, onClick: () => { void startScan() } },
-              status?.ready === true ? t('scanAgain') : t('scan')))
+              status?.ready === true ? t('scanAgain') : t('scan')),
+            status?.ready === true
+              ? h('button', { className: 'xa-button', type: 'button', disabled: busy, onClick: () => { void signOut() } },
+                t('signOut'))
+              : null)
           : null,
         note === null ? null : h('div', {
           className: note.kind === 'error' ? 'xa-testResult xa-testResultError' : 'xa-testResult',

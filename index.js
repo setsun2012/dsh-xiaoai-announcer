@@ -10,7 +10,7 @@ import path from 'node:path'
 import z from '@deepseek-ai/schemastery'
 
 import { createAnnouncer } from './lib/decide.js'
-import { registerLoginRoutes } from './lib/login-route.js'
+import { noteAuthExhausted, noteAuthRecovered, registerLoginRoutes } from './lib/login-route.js'
 import { registerRoutes as registerTestRoutes } from './lib/test-route.js'
 import * as xiaomi from './lib/xiaomi.js'
 
@@ -132,6 +132,10 @@ export function apply(ctx, config) {
     try {
       const result = await xiaomi.speak(token, speaker.device_id, spoken.slice(0, 80))
       if (result.token !== token) xiaomi.saveToken(dataDir(), result.token)
+      // A session that can no longer renew itself is surfaced on the settings
+      // page; a successful speak clears the notice.
+      if (result.ok) noteAuthRecovered()
+      else if (result.auth === true) noteAuthExhausted()
       return { ok: result.ok, error: result.ok ? undefined : 'speaker refused' }
     } catch (error) {
       return { ok: false, error: String(error?.message ?? error) }

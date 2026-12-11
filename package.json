@@ -1,6 +1,6 @@
 {
   "name": "dsh-xiaoai-announcer",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "private": false,
   "type": "module",
   "description": "Announce DeepSeek Harness task events on a Xiaomi XiaoAi speaker: QR sign-in in Settings, editable phrases with a Play button, quiet hours. Pure Node, no Python.",
@@ -37,7 +37,7 @@
     "test/"
   ],
   "scripts": {
-    "test": "node --test test/decide.test.js test/xiaomi.test.js test/test-route.test.js"
+    "test": "node --test test/decide.test.js test/xiaomi.test.js test/test-route.test.js test/login-route.test.js"
   },
   "dependencies": {
     "@deepseek-ai/schemastery": "^3.19.0"
