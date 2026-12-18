@@ -44,12 +44,29 @@ function fakeXiaomi() {
 
 function harness() {
   const routes = new Map()
+  const policies = new Map()
   const xiaomi = fakeXiaomi()
-  const dispose = registerLoginRoutes({ register: (route) => { routes.set(route.path, route.handler); return () => {} } }, xiaomi, 'C:\\data')
+  const dispose = registerLoginRoutes({
+    register: (route) => {
+      routes.set(route.path, route.handler)
+      policies.set(route.path, { kind: route.kind, auth: route.auth })
+      return () => {}
+    },
+  }, xiaomi, 'C:\\data')
   // Node hands request headers over in lowercase keys.
   const origin = { origin: 'http://127.0.0.1:5000', host: '127.0.0.1:5000' }
-  return { routes, xiaomi, dispose, origin }
+  return { routes, xiaomi, dispose, origin, policies }
 }
+
+test('every login route opts out of the DSH 0.3 auth gate and guards its own origin', () => {
+  const { policies, dispose } = harness()
+  assert.equal(policies.size, 6)
+  for (const [path, policy] of policies) {
+    assert.equal(policy.kind, 'exact', path)
+    assert.equal(policy.auth, 'anonymous', path)
+  }
+  dispose()
+})
 
 test('signout deletes exactly the stored session and reports it', async () => {
   const { routes, xiaomi, origin, dispose } = harness()

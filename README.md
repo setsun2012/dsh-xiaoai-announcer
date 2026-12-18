@@ -51,7 +51,7 @@ Pure Node: no Python, no build step, no native modules.
 `lib/xiaomi.js` is the Xiaomi wire client (QR sign-in, passToken exchange,
 MiNA device list and TTS, with one automatic token refresh); `lib/login-route.js`
 and `lib/test-route.js` hold the settings page's routes. Run `npm test`
-(Node's built-in test runner, 43 checks, no dependencies beyond the schema
+(Node's built-in test runner, 45 checks, no dependencies beyond the schema
 package).
 
 The QR sign-in flow follows the published `longPolling/loginUrl` sequence of
@@ -60,6 +60,9 @@ The QR sign-in flow follows the published `longPolling/loginUrl` sequence of
 ## Installation
 
 In DSH, install this package through the plugin manager or the plugin market.
+The plugin is tested with DSH 0.3.0-rc.4; the settings routes opt out of the
+new route authentication gate and keep their stricter same-origin check.
+`@deepseek-ai/schemastery` is a regular dependency installed with the package.
 
 ## Removal
 

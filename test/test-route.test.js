@@ -32,6 +32,16 @@ function handlerFor(speak) {
   return registered.handler
 }
 
+test('the route opts out of the web server auth gate and keeps its own origin guard', () => {
+  let registered
+  registerRoutes({ register: (route) => { registered = route; return () => {} } }, async () => ({ ok: true }))
+  // DSH 0.3 gates routes behind its browser session by default; the page's
+  // same-origin fetch relies on this plugin's explicit policy and sameOrigin().
+  assert.equal(registered.kind, 'exact')
+  assert.equal(registered.path, '/dsh-xiaoai-announcer/test')
+  assert.equal(registered.auth, 'anonymous')
+})
+
 test('same-origin requests pass and cross-site ones are refused', () => {
   assert.equal(sameOrigin({ headers: { host: '127.0.0.1:5000', origin: 'http://127.0.0.1:5000' } }), true)
   assert.equal(sameOrigin({ headers: { host: 'example.com', origin: 'https://example.com' } }), true)

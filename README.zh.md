@@ -24,13 +24,14 @@ DeepSeek Harness 的任务**完成 / 等待审批 / 等待回答 / 失败**时�
 
 ## 规则与测试
 
-`lib/decide.js` 承载全部播报规则，不依赖 DSH；`lib/xiaomi.js` 是小米云客户端（扫码登录、passToken 换令牌、MiNA 设备列表与 TTS，含一次自动令牌刷新）；`lib/login-route.js` 和 `lib/test-route.js` 是设置页的路由。运行 `npm test`（Node 内置测试器，43 项检查）。
+`lib/decide.js` 承载全部播报规则，不依赖 DSH；`lib/xiaomi.js` 是小米云客户端（扫码登录、passToken 换令牌、MiNA 设备列表与 TTS，含一次自动令牌刷新）；`lib/login-route.js` 和 `lib/test-route.js` 是设置页的路由。运行 `npm test`（Node 内置测试器，45 项检查）。
 
 扫码登录流程采用 [PiotrMachowski/Xiaomi-cloud-tokens-extractor](https://github.com/PiotrMachowski/Xiaomi-cloud-tokens-extractor)（MIT）公开的 `longPolling/loginUrl` 序列。
 
 ## 安装
 
 在 DSH 里通过插件管理器或插件市场安装本包。
+本插件已在 DSH 0.3.0-rc.4 上实测可用；设置页路由已适配新版路由默认鉴权，仍保留更严格的同源校验；`@deepseek-ai/schemastery` 为常规依赖，随包安装。
 
 ## 卸载
 
