@@ -69,3 +69,13 @@ new route authentication gate and keep their stricter same-origin check.
 Remove the plugin in DSH, then delete the data directory named above if you
 want the stored session gone. Deleting the local token does not revoke it;
 use the Xiaomi account's signed-in devices page for that.
+
+## License
+
+This project is licensed under the custom **MIT-NC-NoAI License** in
+[`LICENSE`](LICENSE). It permits non-commercial use only and prohibits using
+the project or substantial portions of it for AI/ML training, evaluation,
+benchmarking, dataset, embedding, retrieval, or model-development purposes.
+This is not the standard MIT License and is not an OSI-approved open-source
+license. The license change applies to this version and later versions; prior
+versions already distributed under MIT retain their original MIT grant.
