@@ -39,8 +39,9 @@ DeepSeek Harness 的任务**完成 / 等待审批 / 等待回答 / 失败**时�
 
 ## 许可证
 
-本项目使用 [`LICENSE`](LICENSE) 中的自定义 **MIT-NC-NoAI License**：仅允许
-非商业使用，禁止将本项目或其实质性部分用于 AI/机器学习训练、评测、基准
-测试、数据集、嵌入、检索或模型开发。本许可证不是标准 MIT License，也不是
+本项目使用 [`LICENSE`](LICENSE) 中的自定义 **MIT-NC-NoClaude License**：仅允许
+非商业使用，禁止将本项目或其实质性部分与 Claude（包括 Anthropic 的 Claude
+模型及 Claude 驱动的产品或服务）结合，用于训练、评测、基准测试、检索或模型
+开发。本许可证不是标准 MIT License，也不是
 OSI 认可的开源许可证。本次变更适用于此版本及后续版本；此前已经按 MIT
 发布的版本，其原有 MIT 授权不可追溯撤销。

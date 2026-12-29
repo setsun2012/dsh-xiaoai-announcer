@@ -72,10 +72,10 @@ use the Xiaomi account's signed-in devices page for that.
 
 ## License
 
-This project is licensed under the custom **MIT-NC-NoAI License** in
+This project is licensed under the custom **MIT-NC-NoClaude License** in
 [`LICENSE`](LICENSE). It permits non-commercial use only and prohibits using
-the project or substantial portions of it for AI/ML training, evaluation,
-benchmarking, dataset, embedding, retrieval, or model-development purposes.
+the project or substantial portions of it with Claude, including Claude
+training, evaluation, benchmarking, retrieval, or model-development uses.
 This is not the standard MIT License and is not an OSI-approved open-source
 license. The license change applies to this version and later versions; prior
 versions already distributed under MIT retain their original MIT grant.
